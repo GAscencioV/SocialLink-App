@@ -1,0 +1,53 @@
+﻿@model BattleshipResultsViewModel
+
+@{
+    int gridSize = 12;
+    int squareSize = 60;
+    AttackViewModel? attack;
+}
+
+
+
+<div class="container mt-5 text-center">
+    <h3 class="text-center mb-2">Results</h3>
+    <div class="row">
+        <div class="col">
+            @for (int row = 0; row < gridSize; row++)
+            {
+                <div class="d-flex mx-auto">
+                    @for (int col = 0; col < gridSize; col++)
+                    {
+                        attack = Model.Attacks.Where(a => a.AxisX == col && a.AxisY == row).FirstOrDefault();
+                        <div class="border square bg-light" style="width:@(squareSize)px; height:@(squareSize)px;">
+                            <button class="text-body border-0 text-opacity-50 m-1"></button>
+                            <a asp-action="SetAttack" asp-controller="Battleship" asp-route-AxisX="@col" asp-route-AxisY="@row" asp-route-gameId="@Model.GameId" class="pe-none">
+                                <i class="fa fa-ship fs-2 @(attack != null ? attack.IsHit ? "text-danger" : "text-success" : "")" aria-hidden="true"></i>
+                            </a>
+                        </div>
+
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div class="d-inline">
+        <a class="btn btn-light btn-rounded mt-5" asp-controller="Battleship" asp-action="Index">Back Home</a>
+        <a class="btn btn-info btn-rounded mt-5" asp-controller="Battleship" asp-action="Results" asp-route-gameId="@Model.GameId">My Table</a>
+        <a class="btn btn-info btn-rounded mt-5" asp-controller="Battleship" asp-action="Results" asp-route-gameId="@Model.GameId" asp-route-showOpponent="true">Opponent's Table</a>
+        <a class="btn btn-info btn-rounded mt-5" asp-controller="Battleship" asp-action="WaitingRoom" asp-route-Id="@Model.GameId" asp-route-fromResult="true">My Positions</a>
+
+    </div>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

@@ -1,0 +1,68 @@
+﻿@model EditPostViewModel
+@using SocialLink.Core.Domain.Enums
+
+<section class="intro mt-5">
+    <div class=" d-flex align-items-center h-100">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="card" style="border-radius: 1rem;">
+                        <div class="card-body p-5">
+
+                            <h1 class="mb-5 text-center">New Post</h1>
+
+                            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+                                <input asp-for="PostType" type="hidden" />
+                                <input asp-for="UserId" type="hidden" />
+                                <input asp-for="CreatedAt" type="hidden" />
+                                <input asp-for="MediaContentUrl" type="hidden" />
+                                <!-- Message input -->
+
+                                <div class=" mb-4">
+                                    <div class="d-flex flex-row align-items-center">
+                                        <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                                            <textarea class="form-control" asp-for="Content" id="form6Example7" rows="4"></textarea>
+                                            <label class="form-label" asp-for="Content">Post Content</label>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="Content" class="text-danger"></span>
+                                </div>
+
+                                @if (Model.PostType == @PostType.VIDEO)
+                                {
+                                    <div class=" mb-4" id="youtubeUrlInput">
+                                        <div class="d-flex flex-row align-items-center">
+                                            <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                                                <input asp-for="YoutubeUrl" class="form-control" />
+                                                <label class="form-label" asp-for="YoutubeUrl">Youtube Url</label>
+                                            </div>
+                                        </div>
+                                        <span asp-validation-for="YoutubeUrl" class="text-danger"></span>
+                                    </div>
+                                }
+
+                                @if (Model.PostType == @PostType.IMAGE)
+                                {
+                                    <div class=" mb-4" id="postImageInput">
+                                        <div class="d-flex flex-row align-items-center">
+                                            <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                                                <input asp-for="PostImage" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <label class="form-label" asp-for="PostImage"></label>
+                                        <span asp-validation-for="PostImage" class="text-danger"></span>
+                                    </div>
+                                }
+
+                                <!-- Submit button -->
+                                <button type="submit" class="btn btn-secondary btn-rounded">Post</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

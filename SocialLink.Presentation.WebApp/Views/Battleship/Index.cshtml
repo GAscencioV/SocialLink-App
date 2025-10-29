@@ -1,0 +1,73 @@
+﻿@model BattleshipHomeViewModel
+
+<h1 class="mt-5 mb-5">Battleship Lobby</h1>
+
+<div class="container-fluid mb-3 mt-3 text-end">
+    <a class="btn btn-outline-primary" asp-controller="Battleship" asp-action="Create">New Match</a>
+</div>
+
+<h3>Matches in Progress</h3>
+
+@foreach (var match in Model.MatchInProgress)
+{
+
+    var opponent = match.Player1Id.ToLower() != Model.CurrentUserId.ToLower() ? match.Player1 : match.Player2;
+    <ul class="list-group list-group-light w-50 mx-auto">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="~/@opponent.ProfileImage" alt="" style="width: 45px; height: 45px"
+                     class="rounded-circle" />
+                <div class="ms-3">
+                    <p class="fw-bold mb-0">@opponent.FirstName @opponent.LastName</p>
+                    <p class="text-muted mb-0">@opponent.Username</p>
+                    <p class="text-muted mb-0">@DateOnly.FromDateTime((DateTime)match.CreatedAt)</p>
+                    <p class="text-muted mb-0">@(Math.Round((DateTime.Now - match.CreatedAt).Value.TotalHours))  hours</p>
+                </div>
+            </div>
+            <div class="container-fluid d-inline text-end">
+                <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="Battleship" asp-action="Start" asp-route-Id="@match.Id"> <i class="fa-solid fa-circle-play fs-1 text-info-emphasis me-1 d-block d-sm-inline"></i></a>
+                <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="Battleship" asp-action="Surrender" asp-route-gameId="@match.Id"> <i class="fa-solid fa-circle-xmark fs-1 text-danger-emphasis me-1 d-block d-sm-inline"></i></a>
+            </div>
+        </li>
+    </ul>
+}
+
+
+<h3 class="mt-5">Finished Matches</h3>
+<div class="row w-50 mx-auto border border-1 rounded rounded-pill mt-3 mb-3">
+    <div class="col border-end border-1">
+        Total Games Completed: @Model.MatchHistory.Count
+    </div>
+    <div class="col ">
+        Won: @Model.MatchHistory.Where(m => m.WinnerId == Model.CurrentUserId).ToList().Count
+    </div>
+    <div class="col border-start border-1">
+        Lost: @Model.MatchHistory.Where(m => m.WinnerId != Model.CurrentUserId).ToList().Count
+    </div>
+</div>
+
+@foreach (var match in Model.MatchHistory)
+{
+    var opponent = match.Player1Id.ToLower() != Model.CurrentUserId.ToLower() ? match.Player1 : match.Player2;
+    <ul class="list-group list-group-light w-50 mx-auto">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="~/@opponent.ProfileImage" alt="" style="width: 45px; height: 45px"
+                     class="rounded-circle" />
+                <div class="ms-3">
+                    <p class="fw-bold mb-0">@opponent.FirstName @opponent.LastName</p>
+                    <p class="text-muted mb-0">@opponent.Username</p>
+                    <p class="text-muted mb-0">@DateOnly.FromDateTime((DateTime)match.CreatedAt) - @DateOnly.FromDateTime((DateTime)match.FinishedAt)</p>
+                    <p class="text-muted mb-0">@(Math.Round((DateTime.Now - match.CreatedAt).Value.TotalHours))  hours</p>
+                    <p class="text-muted mb-0">@(match.WinnerId == opponent.Id ? "Lost" : "Won")</p>
+                </div>
+            </div>
+            <div class="d-inline">
+                <span class="text-body-emphasis">Winner: </span>
+                <span class="badge rounded-pill badge-success fs-5">@(match.WinnerId == opponent.Id ? $"{opponent.FirstName} {opponent.LastName}" : "Me")</span>
+            </div> 
+            <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="Battleship" asp-action="Results" asp-route-gameId="@match.Id"> <i class="fa-solid fa-square-poll-vertical fs-1 text-info me-1 d-block d-sm-inline"></i></a>
+
+        </li>
+    </ul>
+}

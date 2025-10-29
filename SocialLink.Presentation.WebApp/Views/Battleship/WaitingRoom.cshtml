@@ -1,0 +1,48 @@
+﻿@model WaitingRoomViewModel
+
+@{
+    string title = Model.AsMyTable ? "Your ships positions." : "You’ve finished placing all your ships. Since the other player hasn’t completed their ship setup, you’ll now see your own board to review your ship positions. Please wait until your opponent finishes positioning their ships";
+    int gridSize = 12;
+    int squareSize = 60;
+    bool isOccuped;
+}
+
+<div class="container mt-5 text-center">
+    <h3 class="text-center mb-2">@title</h3>
+    @for (int row = 0; row < gridSize; row++)
+    {
+        <div class="d-flex mx-auto">
+            @for (int col = 0; col < gridSize; col++)
+            {
+                isOccuped = Model.Coordinates.Where(c => c.X == col && c.Y == row).Any();
+                <div class="border square bg-light d-flex align-items-center justify-content-center" style="width:@(squareSize)px; height:@(squareSize)px;">
+                    <button class="text-body border-0 text-opacity-50 m-1"></button>
+                    <a class="pe-none"><i class="fa fa-ship fs-2 @(isOccuped ? "text-dark" : "")" aria-hidden="true"></i></a>
+                </div>
+
+            }
+        </div>
+    }
+    @if (Model.FromResult)
+    {
+        <a class="btn btn-info btn-rounded mt-3" asp-controller="Battleship" asp-action="Results" asp-route-gameId="@Model.GameId">Back Results</a>
+    }
+    else
+    {
+        <a class="btn btn-secondary btn-rounded mt-3" asp-controller="Battleship" asp-action="@(Model.AsMyTable ? "Start" : "Index")" asp-route-Id="@(Model.AsMyTable? Model.GameId: "")">Back @(Model.AsMyTable ? "To Attack" : "Home")</a>
+    }
+
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

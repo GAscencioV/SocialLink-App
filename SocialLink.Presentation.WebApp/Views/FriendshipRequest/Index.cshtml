@@ -1,0 +1,57 @@
+﻿@model HomeFriendshipRequestViewModel
+
+<h1 class="mt-5 mb-5">Friendship Management</h1>
+
+<h3>Request Received</h3>
+
+@foreach (var friendship in Model.Received)
+{
+    <ul class="list-group list-group-light w-50 mx-auto">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="~/@friendship.Sender.ProfileImage" alt="" style="width: 45px; height: 45px"
+                     class="rounded-circle" />
+                <div class="ms-3">
+                    <p class="fw-bold mb-0">@friendship.Sender.FirstName @friendship.Sender.LastName</p>
+                    <p class="text-muted mb-0">@friendship.Sender.Email</p>
+                    <p class="text-muted mb-0">Commons friends: 1</p>
+                </div>
+            </div>
+            <div class="container-fluid d-inline text-end">
+                <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="FriendshipRequest" asp-action="Edit" asp-route-Id="@friendship.Id" asp-route-isAccepting="false"> <i class="fa-solid fa-circle-xmark fs-1 text-danger-emphasis me-1 d-block d-sm-inline"></i></a>
+                <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="FriendshipRequest" asp-action="Edit" asp-route-Id="@friendship.Id" asp-route-isAccepting="true"> <i class="fa-solid fa-check-circle fs-1 text-success-emphasis me-1 d-block d-sm-inline"></i></a>
+            </div>
+        </li>
+    </ul>
+}
+
+<div class="container-fluid mb-3 mt-3 text-end">
+    <a class="btn btn-outline-primary" asp-controller="FriendshipRequest" asp-action="Create">New Friendship</a>
+</div>
+
+<h3 class="mt-5">Request Sent</h3>
+
+
+@foreach (var friendship in Model.Sent)
+{
+    <ul class="list-group list-group-light w-50 mx-auto">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="~/@friendship.Receiver.ProfileImage" alt="" style="width: 45px; height: 45px"
+                     class="rounded-circle" />
+                <div class="ms-3">
+                    <p class="fw-bold mb-0">@friendship.Receiver.FirstName @friendship.Receiver.LastName</p>
+                    <p class="text-muted mb-0">@friendship.Receiver.Email</p>
+                    <p class="text-muted mb-0">Commons friends: 1</p>
+                </div>
+            </div>
+            <span class="badge rounded-pill badge-@(
+                                friendship.Status == FriendRequestStatus.ACCEPTED ? "success" 
+                                    : friendship.Status == FriendRequestStatus.REJECTED ? "danger" 
+                                : "light"
+                                ) fs-5">@friendship.Status.ToString()</span>
+        <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="FriendshipRequest" asp-action="Delete" asp-route-Id="@friendship.Id"> <i class="fa-solid fa-trash fs-1 text-danger me-1 d-block d-sm-inline"></i></a>
+
+        </li>
+    </ul>
+}

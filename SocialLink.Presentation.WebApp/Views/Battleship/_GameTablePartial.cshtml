@@ -1,0 +1,19 @@
+﻿@{
+    int gridSize = 12;
+    int squareSize = 50;
+}
+
+<div class="container">
+    @for (int row = 0; row < gridSize; row++)
+    {
+        <div class="d-flex">
+            @for (int col = 0; col < gridSize; col++)
+            {
+                <div class="border square bg-light d-flex align-items-center justify-content-center"
+                     style="width:@squareSize}px; height:@squareSize}px;">
+                    <i class="fa fa-ship" aria-hidden="true"></i>
+                </div>
+            }
+        </div>
+    }
+</div>

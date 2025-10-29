@@ -1,0 +1,45 @@
+﻿@model ICollection<UserViewModel>
+@{
+	int index = 0;
+}
+<div class="container">
+	<!-- RADIO BUTTONS BLOCK -->
+	<div class="w-50 mx-auto">
+		<h3 class="text-center">Explore Users</h3>
+		<form class="input-group" style="width: 400px" asp-action="Create" method="post">
+			<input type="search" class="form-control" name="filter" placeholder="Type username" aria-label="Search" />
+			<button class="btn btn-outline-primary" type="submit" data-mdb-ripple-init data-mdb-ripple-color="dark" style="padding: .45rem 1.5rem .35rem;">
+				Search
+			</button>
+		</form>
+		<form asp-action="CreateGame" method="post">
+			@foreach (var user in Model)
+			{
+
+				<div class="funkyradio">
+					<div class="funkyradio-primary">
+						<input type="radio" name="userId" id="radio@(index)" value="@user.Id" />
+						<label for="radio@(index)"> <img src="~/@user.ProfileImage" alt="profile image" width="50" class="rounded-circle" /> @user.FirstName @user.LastName</label>
+					</div>
+				</div>
+
+				index++;
+			}
+			<a class="btn btn-secondary btn-rounded mt-5" asp-controller="Battleship" asp-action="Index">Back Home</a>
+			<button type="submit" class="btn btn-primary btn-rounded mt-5">Invite To Match</button>
+		</form>
+	</div>
+</div>
+
+@if (ViewBag.Message != null)
+{
+	<div class="position-fixed top-0 end-0">
+		<div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+			<p>
+				@ViewBag.Message
+			</p>
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	</div>
+
+}

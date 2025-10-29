@@ -1,0 +1,45 @@
+﻿@model SetShipViewModel
+@{
+	int index = 0;
+}
+
+<div class="container mt-5">
+	<!-- RADIO BUTTONS BLOCK -->
+	<div class="w-50 mx-auto">
+		<h3 class="text-center">Select Ship Size</h3>
+		<form asp-action="SetShip" method="post">
+			<input asp-for="GameId" type="hidden" />
+			<input asp-for="PlayerId" type="hidden" />
+			@foreach (ShipType shipType in ViewBag.ShipTypesMissing)
+			{
+
+				<div class="funkyradio">
+					<div class="funkyradio-primary">
+						<input type="radio" asp-for="Type" id="radio@(index)" value="@shipType" />
+						<label for="radio@(index)"> <img src="~/img/ships/@string.Concat(@shipType,".jpg")" alt="profile image" width="100" class="rounded " /></label>
+					</div>
+				</div>
+				index++;
+			}
+			<div class="d-inline">
+				<a class="btn btn-secondary btn-rounded mt-5" asp-controller="Battleship" asp-action="Index">Back Home</a>
+				<button type="submit" class="btn btn-primary btn-rounded mt-5">Select</button>
+
+			</div>
+		</form>
+	</div>
+</div>
+
+@if (ViewBag.Message != null)
+{
+	<div class="position-fixed top-0 end-0">
+		<div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+			<p>
+				@ViewBag.Message
+			</p>
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	</div>
+
+}
+

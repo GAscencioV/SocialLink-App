@@ -1,0 +1,24 @@
+﻿@model EditPostViewModel
+
+<div>
+    <form asp-action="Delete" method="post" class="align-items-center">
+        <input asp-for="PostType" type="hidden" />
+        <input asp-for="UserId" type="hidden" />
+        <input asp-for="CreatedAt" type="hidden" />
+        <input asp-for="MediaContentUrl" type="hidden" />
+        <input asp-for="YoutubeUrl" type="hidden" />
+        <input asp-for="Content" type="hidden" />
+
+        <div class="card text-center w-50 mx-auto">
+            <div class="card-header bg-danger text-white text">Confirm deletion</div>
+            <div class="card-body">
+                <h5 class="card-title">Are you sure you want to delete this post?</h5>
+                <p class="card-text">This action cannot be undone.</p>
+                <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+                <button type="submit" class="btn btn-primary" data-mdb-ripple-init>Submit</button>
+            </div>
+            <div class="card-footer text-muted">2 days ago</div>
+        </div>
+    </form>
+</div>
+

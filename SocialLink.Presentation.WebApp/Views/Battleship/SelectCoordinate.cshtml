@@ -1,0 +1,38 @@
+﻿@model ICollection<CoordinateViewModel>
+
+@{
+    int gridSize = 12;
+    int squareSize = 60;
+    bool isOccuped;
+}
+
+<div class="container mt-5 text-center">
+    <h3 class="text-center mb-2">Select Coordinate</h3>
+        @for (int row = 0; row < gridSize; row++)
+        {
+            <div class="d-flex mx-auto">
+                @for (int col = 0; col < gridSize; col++)
+                {
+                    isOccuped = Model.Where(c => c.X == col && c.Y == row).Any();
+                    <div class="border square bg-light d-flex align-items-center justify-content-center" style="width:@(squareSize)px; height:@(squareSize)px;">
+                        <button class="text-body border-0 text-opacity-50 m-1"></button>
+                        <a asp-action="SetDirection" asp-controller="Battleship" asp-route-AxisX="@col" asp-route-AxisY="@row" class="@(isOccuped ? "pe-none" : "")"><i class="fa fa-ship fs-2 @(isOccuped ? "text-dark" : "")" aria-hidden="true"></i></a>
+                    </div>
+
+                }
+            </div>
+        }
+ </div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

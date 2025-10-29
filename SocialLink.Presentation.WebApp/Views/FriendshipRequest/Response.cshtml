@@ -1,0 +1,20 @@
+﻿@model ResponseFriendshipRequestViewModel
+
+<div>
+    <form asp-action="Edit" method="post" class="align-items-center">
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="SenderId" type="hidden" />
+        <input asp-for="ReceiverId" type="hidden" />
+        <input asp-for="Status" type="hidden" value="@(ViewBag.IsAccepting ? FriendRequestStatus.ACCEPTED : FriendRequestStatus.REJECTED)" />
+        <div class="card w-50 mx-auto">
+            <div class="card-header bg-@(ViewBag.IsAccepting? "success" : "danger") text-white text">
+                Confirm @(ViewBag.IsAccepting ? "Accepting" : "Rejecting")
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Are you sure you want to @(ViewBag.IsAccepting ? "Accept" : "Reject") this friendship request? </h5>
+                <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+                <button type="submit" class="btn btn-outline-primary">Submit</button>
+            </div>
+        </div>
+    </form>
+</div>

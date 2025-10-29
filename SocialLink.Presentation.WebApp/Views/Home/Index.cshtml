@@ -1,0 +1,98 @@
+﻿@model ICollection<PostViewModel>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container-fluid mb-3 mt-3 text-end">
+    <a class="btn btn-outline-primary" asp-controller="Post" asp-action="Create">New Post</a>
+</div>
+
+<section class="intro mt-5">
+    <div class=" d-flex align-items-center h-100">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="container profile">
+                        @foreach (var post in Model)
+                        {
+                            <div class="col-md-6">
+                                <div class="card mb-3">
+                                    <div class="container-fluid d-inline text-end">
+                                        <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="Post" asp-action="Edit" asp-route-Id="@post.Id"> <i class="fa-solid fa-file-pen me-1 d-block d-sm-inline"></i></a>
+                                        <a class="text-body text-opacity-50 text-decoration-none p-2" asp-controller="Post" asp-action="Delete" asp-route-Id="@post.Id"> <i class="fa-solid fa-trash me-1 d-block d-sm-inline"></i></a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <img src="@post.User.ProfileImage" alt="" width="50" class="rounded-circle" />
+                                            <div class="flex-fill ps-2">
+                                                <div class="fw-bold">@post.User.FirstName @post.User.LastName</div>
+                                                <div class="small text-body text-opacity-50">@DateOnly.FromDateTime(post.CreatedAt)</div>
+                                            </div>
+                                        </div>
+
+                                        <p>@post.Content</p>
+                                        <div class="profile-img-list">
+                                            <div class="profile-img-list-item main">
+                                                @if (post.PostType == SocialLink.Core.Domain.Enums.PostType.IMAGE)
+                                                {
+                                                    <img src="@post.MediaContentUrl"
+                                                         alt="Post Image"
+                                                         class="rounded img-fluid" />
+                                                }
+
+                                                @if (post.PostType == SocialLink.Core.Domain.Enums.PostType.VIDEO)
+                                                {
+                                                    <div class="embed-responsive embed-responsive-16by9">
+                                                        <iframe class="embed-responsive-item" src="@post.MediaContentUrl" allowfullscreen></iframe>
+                                                    </div>
+                                                }
+
+                                            </div>
+
+                                        </div>
+                                        <hr class="mb-1 opacity-1" />
+
+                                        <div class="row text-center fw-bold">
+                                            <div class="col">
+                                                <a href="#" class="text-body text-opacity-50 text-decoration-none d-block p-2"> <i class="far fa-thumbs-up me-1 d-block d-sm-inline"></i> Likes </a>
+                                            </div>
+                                            <div class="col">
+                                                <a href="#" class="text-body text-opacity-50 text-decoration-none d-block p-2"> <i class="far fa-comment me-1 d-block d-sm-inline"></i> Comment </a>
+                                            </div>
+                                            <div class="col">
+                                                <a href="#" class="text-body text-opacity-50 text-decoration-none d-block p-2"> <i class="fa fa-share me-1 d-block d-sm-inline"></i> Share </a>
+                                            </div>
+                                        </div>
+                                        <hr class="mb-3 mt-1 opacity-1" />
+                                        <form asp-controller="Comment" asp-action="Create"  method="post">
+                                            <div class="d-flex align-items-center">
+                                                <img src="@post.User.ProfileImage" alt="User profile image" width="35" class="rounded-circle" />
+                                                <div class="flex-fill ps-2">
+                                                    <div class="position-relative d-flex align-items-center">
+                                                        <input type="hidden" name="UserId" value="@post.User.Id" />
+                                                        <input type="hidden" name="PostId" value="@post.Id" />
+                                                        <input type="text" name="Text" class="form-control rounded-pill bg-white bg-opacity-15" style="padding-right: 120px;" placeholder="Write a comment..." />
+                                          
+                                                        <button type="submit" class="text-body border-0 rounded rounded-circle text-opacity-50 me-3"><i class="fa fa-paper-plane"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<div class="container-fluid ">
+
+
+
+</div>
+

@@ -1,0 +1,14 @@
+﻿using SocialLink.Core.Application.Dto.Email;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SocialLink.Core.Application.Interfaces
+{
+    public interface IEmailService
+    {
+        Task SendAsync(EmailDto email);
+    }
+}

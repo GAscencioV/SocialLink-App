@@ -1,0 +1,30 @@
+﻿@model ICollection<UserViewModel>
+@{
+    int index = 0;
+}
+<div class="container">
+	<!-- RADIO BUTTONS BLOCK -->
+	<div class="w-50 mx-auto">
+		<h3 class="text-center">Explore Users</h3>
+		<form asp-action="Create" method="post">
+			@foreach (var user in Model)
+			{
+            
+				<div class="funkyradio">
+					<div class="funkyradio-primary">
+						<input type="radio" name="userId" id="radio@(index)" value="@user.Id" />
+						<label for="radio@(index)"> <img src="~/@user.ProfileImage" alt="profile image" width="50" class="rounded-circle" /> @user.FirstName @user.LastName</label>
+					</div>
+				</div>
+
+				index++;
+			}
+			<button type="submit" class="btn btn-secondary btn-rounded">Send Friendship Request</button>
+		</form>
+	</div>
+</div>
+
+
+
+
+
